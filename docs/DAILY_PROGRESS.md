@@ -1,4 +1,4 @@
-﻿# Daily Progress - November 21, 2026
+# Daily Progress - November 21, 2026
 
 ## Project
 TerraSpectra-AI: Hyperspectral Crop Disease Forecasting
@@ -461,3 +461,37 @@ Empty acquisition cells and technical NA values are distinct and should not be t
 The acquisition tables describe metadata-level sampling completeness. They do not establish the availability of corresponding hyperspectral image files or spectral measurements.
 
 The currently identified SWIR hyperspectral sample represents one infected leaf. Additional independent infected and non-infected hyperspectral samples with reliable metadata links are required before supervised disease classification can be performed reliably.
+
+## ML Feasibility and Data Limitations — November 29, 2026
+
+### Work Completed
+
+- Reviewed the available raw and processed project datasets.
+- Inspected the existing metadata preprocessing and explainable spectral analysis scripts.
+- Checked the Python files for existing supervised machine learning implementation.
+- Investigated whether the available hyperspectral samples support reliable disease classification.
+- Created `docs/ML_FEASIBILITY_AND_DATA_LIMITATIONS.md`.
+- Updated the README with a summary and link to the feasibility report.
+
+### Key Findings
+
+- Only one SWIR hyperspectral image sample was identified in the available raw data.
+- The identified SWIR sample represents one infected leaf and contains 3,846 leaf pixels across 256 wavelength bands.
+- No VNIR hyperspectral image cube was identified in the available raw files.
+- Existing spectral analysis uses PCA on Standard-scaled and SNV-transformed data.
+- Standard PCA PC1 explained 95.275% of variance.
+- SNV-PCA PC1 explained 69.386% of variance.
+- The correlation between the absolute PC1 loading profiles was -0.391.
+- The two approaches had no common wavelengths in their respective top-20 rankings.
+
+### Scientific Considerations
+
+Pixels extracted from one leaf are not independent plant samples. Therefore, they cannot be treated as independent observations for reliable disease classification.
+
+PCA is an unsupervised analysis method. Its wavelength loadings do not independently establish disease biomarkers or classification performance.
+
+Additional independent infected and non-infected hyperspectral samples with reliable metadata links are required before supervised model training and evaluation can be validated.
+
+### Current Status
+
+The feasibility investigation and documentation are complete. Supervised disease classification and model evaluation remain pending sufficient independent spectral data.

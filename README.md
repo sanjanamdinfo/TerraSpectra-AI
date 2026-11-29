@@ -27,6 +27,7 @@
 - [SWIR Leaf Spectral Extraction](#-swir-leaf-spectral-extraction)
 - [SWIR Explainable Spectral Analysis](#-swir-explainable-spectral-analysis)
 - [Visual Results](#-visual-results)
+- [ML Feasibility and Data Limitations](#ml-feasibility-and-data-limitations)
 - [Technologies Used](#-technologies-used)
 - [Project Structure](#-project-structure)
 - [Installation and Setup](#-installation-and-setup)
@@ -635,6 +636,19 @@ These reports describe metadata-level acquisition completeness. They do not conf
 
 The currently identified SWIR hyperspectral sample represents one infected leaf. Additional independent infected and non-infected hyperspectral samples with reliable metadata links are required before reliable supervised disease classification can be performed.
 
+## ML Feasibility and Data Limitations
+
+A feasibility review was conducted to assess whether the currently available data supports supervised machine learning for wheat disease classification.
+
+The review documents the available hyperspectral samples, completed spectral analysis, data limitations and additional data required before reliable model training and evaluation.
+
+**Important finding:** The currently identified SWIR hyperspectral image represents one infected leaf. Its pixels cannot be treated as independent plant samples. Therefore, reliable supervised disease classification cannot yet be validated.
+
+For the detailed findings and recommended future ML workflow, see:
+
+[ML Feasibility and Data Limitations Report](docs/ML_FEASIBILITY_AND_DATA_LIMITATIONS.md)
+
+---
 ## 🛠️ Technologies Used
 
 | Technology | Purpose |
