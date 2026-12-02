@@ -495,3 +495,30 @@ Additional independent infected and non-infected hyperspectral samples with reli
 ### Current Status
 
 The feasibility investigation and documentation are complete. Supervised disease classification and model evaluation remain pending sufficient independent spectral data.
+
+## December 2, 2026 - SWIR Data Investigation
+
+### Work Completed
+
+- Investigated the SWIR spectral extraction process in inspect_swir.py.
+- Verified that the extracted spectral dataset contains 3,846 pixel records and 256 wavelength bands.
+- Confirmed that the original leaf coordinate file contains 3,846 unique coordinates with no duplicates.
+- Verified the metadata for Pot 01, Side D, Leaf 1: genotype EPO_68, infected treatment, confidence level 1.
+- Inspected the VNIR and SWIR acquisition tables and confirmed that they describe acquisition counts rather than spectral measurements.
+- Searched the project and found only one local SWIR hyperspectral image cube and no additional hyperspectral image files.
+- Located the original public wheat hyperspectral dataset on Recherche Data Gouv.
+
+### Key Findings
+
+- The currently extracted spectra represent one infected leaf, not independent plant samples.
+- The pixel-level spectral CSV retains coordinates but does not include leaf metadata columns.
+- Disease-specific supervised analysis requires additional labelled infected and non-infected spectral samples.
+
+### Dataset Acquisition
+
+- Started downloading the public SWIR archive 20210311.zip (approximately 4.3 GB).
+- Download was still in progress; extraction and validation have not yet been performed.
+
+### Current Status
+
+The local single-leaf SWIR sample and its metadata association have been investigated. Additional SWIR data acquisition is underway. No disease-specific wavelength conclusions are claimed from the current single-leaf PCA analysis.
