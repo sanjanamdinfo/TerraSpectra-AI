@@ -1,4 +1,4 @@
-# Daily Progress - November 21, 2026
+﻿# Daily Progress - November 21, 2026
 
 ## Project
 TerraSpectra-AI: Hyperspectral Crop Disease Forecasting
@@ -522,3 +522,29 @@ The feasibility investigation and documentation are complete. Supervised disease
 ### Current Status
 
 The local single-leaf SWIR sample and its metadata association have been investigated. Additional SWIR data acquisition is underway. No disease-specific wavelength conclusions are claimed from the current single-leaf PCA analysis.
+
+## December 3, 2026
+
+### Work Completed
+
+- Continued investigation of the complete SWIR hyperspectral dataset.
+- Tested spectral extraction using the 01_D_leaf1 sample.
+- Identified 92 saturated measurements (65535) across 8 wavelength bands.
+- Identified 6 zero measurements across 5 wavelength bands.
+- Investigated the spatial distribution of saturated pixels.
+- Generated and inspected a spatial distribution plot.
+- Confirmed that saturation occurs across all 420 image rows at the eight affected Y-coordinate and wavelength combinations.
+- Investigated the relationship between saturated pixels, image coordinates and spectral bands.
+
+### Key Findings
+
+- Saturation is spatially structured rather than randomly distributed.
+- Each affected Y-coordinate corresponds to a specific saturated wavelength band.
+- The saturation pattern is present across the full hyperspectral image, not only within the selected leaf.
+- The quality-control strategy is still under investigation.
+
+### Pending Work
+
+- Investigate zero measurements across the full image.
+- Finalise the spectral quality-control strategy.
+- Validate the quality-control approach before extracting all 259 leaves.
