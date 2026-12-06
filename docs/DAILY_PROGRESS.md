@@ -578,3 +578,42 @@ The local single-leaf SWIR sample and its metadata association have been investi
 - Finalise and validate the spectral quality-control strategy.
 - Apply validated quality checks before large-scale spectral extraction.
 - Continue preparation for supervised disease analysis and model evaluation.
+## December 6, 2026 – Dataset-Wide SWIR Quality Assessment
+
+### Work Completed
+
+- Created `src/dataset_quality_report.py` to automate quality assessment across available SWIR hyperspectral images.
+- Processed 95 SWIR image folders and extracted spectral quality information from 256 leaf samples.
+- Generated leaf-level and wavelength-level quality reports.
+- Created `src/visualize_quality_report.py` to visualize zero and saturated measurements across all 256 wavelength bands.
+- Generated two quality graphs:
+  - `docs/images/swir_zero_quality.png`
+  - `docs/images/swir_saturation_quality.png`
+- Updated the visualization to include all 256 wavelength bands, including bands without recorded quality issues.
+
+### Key Findings
+
+| Metric | Result |
+|---|---:|
+| Processed leaf samples | 256 |
+| Processed image folders | 95 |
+| Total leaf-pixel observations | 912,825 |
+| Zero measurements | 22,147 |
+| Saturated measurements (65535) | 23,256 |
+| Ignore measurements (16383) | 0 |
+
+- Zero measurements were concentrated mainly around 964 nm and the upper SWIR wavelength range (2440–2494 nm).
+- Saturated measurements were repeatedly observed in eight wavelength bands: 74, 87, 90, 92, 104, 121, 125 and 255.
+- All eight saturation-affected bands were observed across the 256 processed leaf samples.
+- No ignore-value measurements were found inside the processed leaf regions.
+
+### Data Availability Limitation
+
+- Three leaf coordinate files belonging to `18_D` could not be spectrally assessed because the corresponding hyperspectral image cube and header files were missing.
+- Therefore, the quality report covers 256 of the 259 available leaf coordinate files.
+
+### Current Status
+
+Dataset-wide SWIR quality assessment and visualization have been completed for the available image cubes.
+
+The original spectral measurements have not been modified. A final quality-control strategy for handling zero and saturated measurements is still pending scientific evaluation.
