@@ -548,3 +548,33 @@ The local single-leaf SWIR sample and its metadata association have been investi
 - Investigate zero measurements across the full image.
 - Finalise the spectral quality-control strategy.
 - Validate the quality-control approach before extracting all 259 leaves.
+
+## December 6, 2026 – SWIR Quality Investigation
+
+### Work Completed
+
+- Continued hyperspectral image quality investigation using the second SWIR image, `02_D`.
+- Verified the image cube and corresponding leaf coordinate file.
+- Investigated zero measurements across the full image and selected leaf region.
+- Analyzed zero-value distribution across 3,148 pixels in `02_D_leaf1`.
+- Identified 162 zero measurements across 131 leaf pixels.
+- Identified 82 saturated measurements (`65535`) across 8 wavelength bands.
+- Checked for ignore-value measurements (`16383`) and found none inside the selected leaf.
+- Identified 212 unique leaf pixels affected by zero or saturated measurements.
+- Found one pixel containing both zero and saturated measurements.
+- Compared the quality findings with the previously investigated `01_D_leaf1` sample.
+
+### Key Findings
+
+- Zero-value measurements vary considerably between the two investigated leaves.
+- Saturation was observed in the same eight wavelength bands in both selected leaf samples.
+- The second leaf contains more zero-value measurements than the first.
+- Quality issues must be evaluated within actual leaf regions rather than relying only on full-image statistics.
+
+### Pending Work
+
+- Investigate additional representative SWIR images and leaf samples.
+- Evaluate the distribution of zero, saturated and ignore values across more samples.
+- Finalise and validate the spectral quality-control strategy.
+- Apply validated quality checks before large-scale spectral extraction.
+- Continue preparation for supervised disease analysis and model evaluation.
