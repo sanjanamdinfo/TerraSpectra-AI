@@ -617,3 +617,77 @@ The local single-leaf SWIR sample and its metadata association have been investi
 Dataset-wide SWIR quality assessment and visualization have been completed for the available image cubes.
 
 The original spectral measurements have not been modified. A final quality-control strategy for handling zero and saturated measurements is still pending scientific evaluation.
+
+## December 7, 2026 – Detailed SWIR Quality Analysis
+
+### Work Completed
+
+- Analysed zero and saturated measurements across 256 processed SWIR leaf samples.
+- Calculated the percentage of leaf pixels affected by zero and saturated measurements.
+- Identified the 10 leaf samples with the highest percentages of zero-affected pixels.
+- Investigated wavelength-specific zero measurements across the complete processed dataset.
+- Calculated saturation percentages for the eight recurring saturation-affected wavelength bands.
+
+### Pixel-Level Quality Findings
+
+| Metric | Mean | Median | Maximum |
+|---|---:|---:|---:|
+| Pixels affected by zeros | 1.892% | 1.193% | 13.918% |
+| Pixels affected by saturation | 2.553% | 2.551% | 3.339% |
+
+- Zero-affected pixel percentages varied considerably between leaf samples.
+- Saturation-affected pixel percentages were relatively consistent.
+- `33_G_leaf2` had the highest zero-affected pixel percentage at 13.918%.
+
+### Wavelength-Level Zero Analysis
+
+The highest zero counts were concentrated around the first and upper spectral boundaries.
+
+| Band | Wavelength (nm) | Zero measurements |
+|---:|---:|---:|
+| 0 | 964.18 | 5,085 |
+| 254 | 2488.39 | 1,999 |
+| 255 | 2494.39 | 1,749 |
+| 253 | 2482.39 | 1,471 |
+| 252 | 2476.39 | 1,262 |
+| 251 | 2470.39 | 1,160 |
+| 250 | 2464.38 | 1,075 |
+| 246 | 2440.38 | 869 |
+
+- Band 0 had zero measurements in 238 processed leaves.
+- Band 255 had zero measurements in all 256 processed leaves.
+- Zero measurements were concentrated around 964 nm and 2440–2494 nm.
+
+### Wavelength-Level Saturation Analysis
+
+Eight wavelength bands showed recurring saturation measurements (`65535`) across all 256 processed leaves.
+
+| Band | Wavelength (nm) | Saturated measurements |
+|---:|---:|---:|
+| 255 | 2494.39 | 3,078 |
+| 121 | 1690.28 | 2,999 |
+| 125 | 1714.28 | 2,942 |
+| 87 | 1486.25 | 2,849 |
+| 104 | 1588.27 | 2,849 |
+| 74 | 1408.24 | 2,848 |
+| 90 | 1504.25 | 2,846 |
+| 92 | 1516.26 | 2,845 |
+
+- All eight bands contained saturation measurements in all 256 processed leaves.
+- Band 255 had the highest saturation count.
+- Saturation percentages ranged from approximately 0.312% to 0.337% when calculated relative to the total 912,825 leaf-pixel observations.
+
+### Current Status
+
+- Detailed pixel-level and wavelength-level SWIR quality analysis completed for the 256 assessable leaves.
+- Identified wavelength regions with recurring zero measurements and saturation.
+- Original hyperspectral measurements remain unchanged.
+- No wavelength bands or leaf samples have been removed.
+- A scientifically justified strategy for handling flagged measurements is still pending.
+
+### Next Steps
+
+- Investigate the spectral behaviour of affected wavelength bands.
+- Evaluate appropriate handling of zero and saturated measurements.
+- Develop and validate a separate quality-controlled dataset while preserving the original measurements.
+- Continue preparing the spectral data for explainable machine-learning analysis.
