@@ -691,3 +691,70 @@ Eight wavelength bands showed recurring saturation measurements (`65535`) across
 - Evaluate appropriate handling of zero and saturated measurements.
 - Develop and validate a separate quality-controlled dataset while preserving the original measurements.
 - Continue preparing the spectral data for explainable machine-learning analysis.
+
+## December 8, 2026 – SWIR Quality Comparison by Treatment and Confidence
+
+### 1. Quality Comparison: Infected vs Non-infected Leaves
+
+Compared zero-affected and saturation-affected pixel percentages across 256 assessable SWIR leaves.
+
+| Treatment | Leaves | Mean zero-affected (%) | Median zero-affected (%) | Mean saturation-affected (%) | Median saturation-affected (%) |
+|---|---:|---:|---:|---:|---:|
+| Infected | 128 | 1.9064 | 1.2075 | 2.5434 | 2.5505 |
+| Non-infected | 128 | 1.8776 | 1.1820 | 2.5621 | 2.5528 |
+
+- Both treatment groups showed similar zero and saturation quality measurements.
+- No obvious large quality imbalance was observed between infected and non-infected leaves.
+
+### 2. Quality Comparison by Annotation Confidence
+
+Compared SWIR quality measurements between high-confidence (level 1) and low-confidence (level 2) annotations.
+
+| Confidence level | Leaves | Mean zero-affected (%) | Median zero-affected (%) | Mean saturation-affected (%) | Median saturation-affected (%) |
+|---|---:|---:|---:|---:|---:|
+| High (1) | 223 | 1.8964 | 1.2186 | 2.5546 | 2.5542 |
+| Low (2) | 33 | 1.8620 | 0.9604 | 2.5403 | 2.5279 |
+
+- Quality measurements were similar across both confidence groups.
+- Annotation confidence represents confidence in the leaf annotation, not disease severity or spectral quality.
+
+### 3. Saturation Comparison by Treatment at Affected Wavelengths
+
+All eight recurring saturation bands contained saturation measurements in all 128 infected and all 128 non-infected leaves.
+
+| Band | Wavelength (nm) | Infected saturation (%) | Non-infected saturation (%) |
+|---:|---:|---:|---:|
+| 74 | 1408.24 | 0.3104 | 0.3136 |
+| 87 | 1486.25 | 0.3108 | 0.3134 |
+| 90 | 1504.25 | 0.3088 | 0.3147 |
+| 92 | 1516.26 | 0.3108 | 0.3125 |
+| 104 | 1588.27 | 0.3110 | 0.3132 |
+| 121 | 1690.28 | 0.3270 | 0.3301 |
+| 125 | 1714.28 | 0.3233 | 0.3213 |
+| 255 | 2494.39 | 0.3386 | 0.3358 |
+
+Percentages were calculated using the total leaf-pixel count within each treatment group.
+
+### 4. Interpretation
+
+- Saturation was observed in both treatment groups across all eight affected bands.
+- Treatment-wise saturation percentages were relatively similar.
+- Band 255 showed the highest saturation percentage in both groups.
+- The current descriptive analysis does not establish these saturation patterns as disease-specific indicators.
+- No evidence from these comparisons justifies automatically removing the eight affected bands.
+
+### 5. Current Status
+
+- Completed treatment-wise SWIR quality comparison.
+- Completed confidence-wise SWIR quality comparison.
+- Completed treatment-wise saturation comparison for eight affected bands.
+- Original spectral measurements remain unchanged.
+- No bands or samples have been removed.
+- Quality-control and correction strategy remains under investigation.
+
+### Next Steps
+
+- Investigate the spectral behaviour of affected wavelengths.
+- Evaluate suitable handling of zero and saturated measurements.
+- Develop a separate quality-controlled dataset after validating the correction strategy.
+- Continue preparing spectral data for explainable machine-learning analysis.
