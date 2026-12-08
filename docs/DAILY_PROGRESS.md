@@ -758,3 +758,20 @@ Percentages were calculated using the total leaf-pixel count within each treatme
 - Evaluate suitable handling of zero and saturated measurements.
 - Develop a separate quality-controlled dataset after validating the correction strategy.
 - Continue preparing spectral data for explainable machine-learning analysis.
+
+### Band 74 Spatial Quality Investigation
+
+- Compared the SWIR `01_D` and `01_G` acquisitions at Band 74 (1408.241391 nm).
+- Identified a saturated spatial row at Y = 300 in both acquisitions.
+- Identified 23 zero-valued pixels at Y = 301 in `01_D`.
+- Identified 381 zero-valued pixels at Y = 301 in `01_G`, forming a continuous region from X = 39 to X = 419.
+- Confirmed that neighbouring Bands 73 and 75 contain nonzero measurements at the inspected boundary coordinates.
+- Compared the same spatial positions in both acquisitions and observed that the zero-valued region is specific to `01_G` in this comparison.
+- Inspected adjacent spatial rows Y = 300 and Y = 302 to distinguish saturation, zero measurements and nonzero measurements.
+
+**Current observation:** Band 74 exhibits a spatially localized, acquisition-specific data-quality anomaly. Its physical cause remains undetermined. Original raw measurements have been preserved without modification.
+
+**Next steps:**
+- Investigate the spatial patterns in other affected bands.
+- Evaluate appropriate quality-control flags for zero and saturated measurements.
+- Preserve original measurements and validate any proposed quality-control strategy separately.
