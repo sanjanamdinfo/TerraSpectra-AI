@@ -775,3 +775,61 @@ Percentages were calculated using the total leaf-pixel count within each treatme
 - Investigate the spatial patterns in other affected bands.
 - Evaluate appropriate quality-control flags for zero and saturated measurements.
 - Preserve original measurements and validate any proposed quality-control strategy separately.
+
+## December 9, 2026 – Reproducible SWIR Spectral Preprocessing
+
+### 1. Preprocessing Implementation
+
+- Created `src/spectral_preprocessing.py` to make the SWIR spectral quality-control procedure reproducible.
+- Loaded the original single-leaf spectral dataset containing 3,846 pixels and 256 wavelength bands.
+- Identified zero, saturation (65535), and ignore-value (16383) measurements.
+- Implemented wavelength-wise median replacement using valid measurements from each wavelength.
+- Preserved the original spectral dataset without modification.
+- Generated a separate corrected dataset, a measurement-level correction log, and a wavelength-wise quality summary.
+
+### 2. Quality Assessment
+
+| Measurement | Count |
+|---|---:|
+| Total spectral measurements | 984,576 |
+| Zero measurements | 6 |
+| Saturated measurements (65535) | 92 |
+| Ignore-value measurements (16383) | 0 |
+| Total flagged measurements | 98 |
+| Measurements remaining flagged after preprocessing | 0 |
+
+### 3. Reproducibility Validation
+
+- Compared the newly generated corrected dataset against the previously available QC dataset.
+- Both datasets contained 3,846 rows and 259 columns.
+- All 98 correction-log entries were reproduced.
+- Number of differing spectral values: 0.
+- Maximum absolute difference: 0.0.
+- Pixel identifiers and coordinate metadata were identical.
+
+**Result:** The new preprocessing implementation reproduced the previous QC dataset exactly.
+
+### 4. Generated Outputs
+
+- `data/processed/SWIR_leaf_spectral_data_qc_reproduced.csv`
+- `data/processed/SWIR_correction_log.csv`
+- `data/processed/SWIR_preprocessing_quality_summary.csv`
+
+Generated CSV outputs are excluded from Git to avoid committing derived datasets.
+
+### 5. Scientific Considerations
+
+- Median replacement is retained as an exploratory preprocessing method for reproducibility.
+- Exact reproduction verifies implementation consistency, not scientific optimality.
+- The correction strategy requires further evaluation before being treated as a validated spectral correction method.
+- Original spectral measurements remain preserved.
+- The current PCA analysis still represents pixels from one leaf and does not establish disease-specific wavelength importance or validated disease classification.
+
+### 6. Current Status
+
+- Implemented reproducible SWIR spectral preprocessing.
+- Generated a measurement-level correction log.
+- Generated a wavelength-wise quality summary.
+- Successfully validated the new output against the previous QC dataset.
+- Supervised disease classification remains pending sufficient independent labelled spectral samples.
+
