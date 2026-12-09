@@ -155,32 +155,26 @@ Project development is ongoing.
 | Development Stage | Status |
 |---|---|
 | Project setup and GitHub repository | ✅ Completed |
-| Dataset collection | ✅ Completed |
-| Raw and processed data organisation | ✅ Completed |
-| Initial metadata inspection | ✅ Completed |
-| Basic metadata EDA | ✅ Completed |
-| Sample-level EDA (279 leaf records) | Completed |
-| Acquisition completeness investigation | Completed |
-| VNIR/SWIR acquisition missing-value comparison | Completed |
-| SWIR image inspection | ✅ Completed for one sample |
-| SWIR leaf-coordinate orientation validation | ✅ Completed for one sample |
-| SWIR leaf spectral extraction | ✅ Completed for one sample |
-| SWIR spectral CSV export and validation | ✅ Completed for one sample |
-| SWIR zero-value quality validation | ✅ Completed for one sample |
-| VNIR/SWIR prepared metadata validation | ✅ Completed |
-| VNIR/SWIR cross-sensor acquisition investigation | ✅ Completed |
-| Cleaned-to-prepared exact content validation | ✅ Completed |
-| Complete spectral quality investigation | 🔄 In progress |
-| SWIR spectral quality-contol preprocessing | ✅ Completed for one sample |
-| Complete spectral preprocessing | 🔄 In progress |
-| VNIR/SWIR spectral analysis | 🔄 In progress |
-| Standard PCA and SNV-PCA analysis | ✅ Completed for one SWIR sample |
-| Exploratory PC1 wavelength importance analysis | ✅ Completed for one SWIR sample |
+| Dataset collection and organisation | ✅ Completed |
+| Initial metadata inspection and EDA | ✅ Completed |
+| Acquisition completeness investigation | ✅ Completed |
+| VNIR/SWIR metadata validation | ✅ Completed |
+| SWIR hyperspectral image inspection | ✅ Completed for investigated samples |
+| SWIR leaf-coordinate validation | ✅ Completed for sample 01_D |
+| SWIR leaf spectral extraction | ✅ Completed for one leaf |
+| Dataset-wide SWIR quality assessment | ✅ Completed for 256 leaves |
+| Zero and saturation measurement investigation | ✅ Completed for investigated data |
+| Treatment-wise quality comparison | ✅ Completed |
+| Reproducible SWIR preprocessing script | ✅ Completed for one leaf |
+| Preprocessing reproducibility validation | ✅ Completed; 98 corrections matched exactly |
+| Standard PCA and SNV-PCA | ✅ Completed for one leaf |
+| Exploratory PC1 wavelength analysis | ✅ Completed for one leaf |
+| Complete spectral preprocessing across samples | 🔄 In progress |
+| VNIR spectral analysis | ⏳ Pending |
+| Independent infected/non-infected spectral comparison | ⏳ Pending |
 | Disease classification | ⏳ Pending |
 | Supervised model explainability (SHAP or similar) | ⏳ Pending |
 | Model evaluation | ⏳ Pending |
-
----
 
 ## 🔬 SWIR Sample Quality Validation
 
@@ -636,6 +630,89 @@ These reports describe metadata-level acquisition completeness. They do not conf
 
 The currently identified SWIR hyperspectral sample represents one infected leaf. Additional independent infected and non-infected hyperspectral samples with reliable metadata links are required before reliable supervised disease classification can be performed.
 
+## SWIR Dataset-Wide Quality Assessment and Preprocessing
+
+### 1. Dataset-Wide Quality Investigation
+
+A dataset-wide SWIR quality assessment was performed using the available hyperspectral archive.
+
+| Quality Assessment Metric | Result |
+|---|---:|
+| SWIR image folders processed | 95 |
+| Leaf records assessed | 256 |
+| Infected leaves | 128 |
+| Non-infected leaves | 128 |
+| Total leaf-pixel records | 912,825 |
+
+### 2. Measurement Quality Findings
+
+The investigation identified zero-valued and saturated spectral measurements across the assessed leaves.
+
+- Zero measurements: 22,147
+- Saturated measurements: 23,256
+- ENVI ignore-value measurements: 0
+
+Recurring quality issues were investigated across multiple wavelength bands and spatial positions.
+
+The quality metrics were also compared between infected and non-infected groups. The observed quality rates were similar between the two groups.
+
+### 3. Reproducible SWIR Spectral Preprocessing
+
+A reproducible preprocessing pipeline was implemented in:
+
+`src/spectral_preprocessing.py`
+
+The script processes the extracted SWIR leaf spectral dataset and identifies flagged measurements:
+
+- Zero values
+- Saturation values (65535)
+- ENVI ignore values (16383)
+
+Flagged values are replaced using wavelength-wise valid median values in a separate output dataset. The original spectral measurements remain unchanged.
+
+### 4. Preprocessing Results for the Investigated Leaf
+
+| Metric | Result |
+|---|---:|
+| Leaf pixels | 3,846 |
+| Spectral bands | 256 |
+| Total measurements | 984,576 |
+| Zero measurements | 6 |
+| Saturated measurements | 92 |
+| Ignore-value measurements | 0 |
+| Total flagged measurements | 98 |
+| Corrected measurements | 98 |
+
+### 5. Reproducibility Validation
+
+The newly implemented preprocessing script was compared against the previously generated quality-controlled dataset.
+
+| Validation Metric | Result |
+|---|---:|
+| Original and reproduced dataset shapes | Identical |
+| Correction log entries | 98 |
+| Different spectral values | 0 |
+| Maximum absolute difference | 0.0 |
+| Metadata comparison | Identical |
+
+The comparison confirmed that the script reproduces the earlier corrections exactly.
+
+### 6. Generated Outputs
+
+The preprocessing script generates:
+
+- `SWIR_leaf_spectral_data_qc_reproduced.csv`
+- `SWIR_correction_log.csv`
+- `SWIR_preprocessing_quality_summary.csv`
+
+These generated files are excluded from Git.
+
+### Important Scientific Note
+
+The median-replacement approach is currently exploratory. Exact reproduction confirms implementation consistency, but does not establish that median replacement is the scientifically optimal correction method.
+
+The current spectral preprocessing example uses one leaf. Further validation across independent samples is required before extending the method to the complete dataset.
+
 ## ML Feasibility and Data Limitations
 
 A feasibility review was conducted to assess whether the currently available data supports supervised machine learning for wheat disease classification.
@@ -675,50 +752,36 @@ TerraSpectra-AI/
 │   │   ├── Data_description.csv
 │   │   ├── SWIR_data.csv
 │   │   ├── VNIR_data.csv
-│   │   └── SWIR_sample/          # Local raw sample; Git-ignored
+│   │   └── SWIR_sample/             # Local raw sample; Git-ignored
 │   │
 │   └── processed/
 │       ├── SWIR_cleaned.csv
 │       ├── SWIR_prepared.csv
 │       ├── VNIR_cleaned.csv
 │       ├── VNIR_prepared.csv
-│       ├── SWIR_leaf_coordinate_check.png
-│       ├── SWIR_maximum_value_locations.png
-│       └── SWIR_leaf_spectral_data.csv  # Generated; Git-ignored
+│       └── Generated spectral datasets  # Git-ignored
 │
 ├── src/
+│   ├── dataset_quality_report.py
 │   ├── metadata_preprocessing.py
+│   ├── sample_eda.py
+│   ├── visualize_quality_report.py
+│   ├── spectral_preprocessing.py
 │   ├── explainable_analysis.py
 │   └── wavelength_comparison.py
+│
+├── docs/
+│   ├── images/
+│   ├── DAILY_PROGRESS.md
+│   └── ML_FEASIBILITY_AND_DATA_LIMITATIONS.md
 │
 ├── main.py
 ├── inspect_raw.py
 ├── inspect_swir.py
-├── analyze_acquisition_completeness.py
-├── investigate_swir_spatial_neighbours.py
-├── investigate_swir_zero_values.py
-├── analyze_all_swir_bands.py
-├── analyze_leaf_band_quality.py
-├── analyze_zero_neighbours.py
-├── check_swir_indexing.py
-├── validate_swir_coordinates.py
-├── validate_prepared_datasets.py
-├── verify_coordinates.py
-├── verify_leaf_coordinates.py
-├── docs/
-│   ├── images/
-│   │   ├── wavelength_importance_comparison.png
-│   │   └── top20_wavelength_comparison.png
-│   └── DAILY_PROGRESS.md
+├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
-
-**Dataset note:** The local `data/raw/SWIR_sample/` folder is excluded from GitHub because it contains large raw hyperspectral files. The sample files must be obtained separately to run the corresponding SWIR validation scripts.
-
-The generated `SWIR_leaf_spectral_data.csv` is also excluded from GitHub and can be recreated by running `inspect_swir.py`.
-
----
 
 ## 🚀 Installation and Setup
 
@@ -778,42 +841,48 @@ python analyze_leaf_band_quality.py
 <details>
 <summary>🔬 Phase 1 – Spectral Data Preparation</summary>
 
-- [x] Dataset selection
+- [x] Dataset selection and collection
 - [x] Sample-level metadata EDA
 - [x] Acquisition completeness investigation
 - [x] VNIR and SWIR acquisition missing-value analysis
 - [x] Initial data organisation
-- [x] SWIR sample inspection
+- [x] SWIR hyperspectral image inspection
 - [x] Leaf-coordinate validation
-- [x] Initial SWIR zero-value validation
-- [x] VNIR and SWIR prepared dataset comparison
-- [x] Cross-sensor acquisition-count difference investigation
-- [x] Verification of acquisition-count differences against raw datasets
-- [x] Validation of matching acquisition dates and G/D side columns
-- [x] Visual validation of SWIR leaf-coordinate orientation
 - [x] SWIR leaf-pixel spectral extraction for one sample
 - [x] Export and validation of the SWIR spectral CSV
-- [ ] Complete SWIR preprocessing
-- [ ] VNIR spectral image inspection
-- [ ] Validate preprocessing across samples
+- [x] Dataset-wide SWIR quality assessment across 256 leaves
+- [x] Zero and saturation measurement investigation
+- [x] Treatment-wise spectral quality comparison
+- [x] Spatial investigation of affected wavelength bands
+- [x] Reproducible SWIR preprocessing pipeline for one leaf
+- [x] Reproducibility validation of 98 corrected measurements
+- [ ] Validate preprocessing across additional samples
+- [ ] Complete SWIR spectral preprocessing
+- [ ] VNIR spectral image inspection and preprocessing
 
 </details>
 
 <details>
 <summary>📊 Phase 2 – Spectral Analysis</summary>
 
-- [ ] Analyse spectral signatures
-- [ ] Compare infected and non-infected samples
-- [ ] Identify informative wavelengths
-- [ ] Perform wavelength selection
+- [x] Initial SWIR spectral analysis for one leaf
+- [x] Standard PCA analysis
+- [x] SNV-PCA analysis
+- [x] Exploratory PC1 wavelength importance analysis
+- [x] Comparison of wavelength rankings between PCA approaches
+- [ ] Analyse spectral signatures across independent samples
+- [ ] Compare infected and non-infected spectral measurements
+- [ ] Investigate disease-related wavelength patterns
+- [ ] Perform and validate wavelength selection
 
 </details>
 
 <details>
 <summary>🤖 Phase 3 – Machine Learning</summary>
 
-- [ ] Prepare model-ready features
-- [ ] Train classification models
+- [ ] Prepare model-ready spectral datasets
+- [ ] Establish independent biological sample-level validation
+- [ ] Train disease classification models
 - [ ] Compare model performance
 - [ ] Evaluate classification results
 
@@ -823,13 +892,26 @@ python analyze_leaf_band_quality.py
 <summary>🧠 Phase 4 – Explainable AI</summary>
 
 - [ ] Integrate SHAP or suitable explainability methods
-- [ ] Interpret important spectral features
-- [ ] Explain individual predictions
+- [ ] Identify important spectral features using trained models
+- [ ] Interpret individual model predictions
 - [ ] Compare explanations across disease classes
 
 </details>
 
 ---
+
+## 🌟 Expected Outcome
+
+The expected outcome is an explainable spectral intelligence system that aims to:
+
+- Analyse hyperspectral wheat-leaf measurements.
+- Investigate spectral differences between infected and non-infected samples.
+- Identify and validate informative wavelengths associated with wheat disease.
+- Develop machine learning models for disease classification.
+- Provide interpretable predictions using Explainable AI.
+- Support research into hyperspectral approaches for early wheat disease detection.
+
+**Current limitation:** Disease classification and supervised model explainability remain future development tasks. The current PCA results are exploratory and are not confirmed disease biomarkers.
 
 ## 🌟 Expected Outcome
 
