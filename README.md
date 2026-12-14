@@ -726,6 +726,124 @@ For the detailed findings and recommended future ML workflow, see:
 [ML Feasibility and Data Limitations Report](docs/ML_FEASIBILITY_AND_DATA_LIMITATIONS.md)
 
 ---
+## 🧠 Explainable Machine Learning and Wavelength Reliability
+
+**Analysis Date: 14 December 2026**
+
+The project progressed from individual SWIR sample investigation to multi-leaf spectral extraction, supervised machine learning and explainable wavelength analysis.
+
+### 1. Multi-Leaf Spectral Dataset
+
+SWIR spectral measurements were extracted from the available hyperspectral dataset.
+
+| Metric | Result |
+|---|---:|
+| Successfully processed leaves | 256 |
+| Pixel-level spectral records | 912,825 |
+| Spectral bands per pixel | 256 |
+| Unique pots | 48 |
+| Infected leaves | 128 |
+| Non-infected leaves | 128 |
+| Missing values in leaf-level dataset | 0 |
+
+Three leaf files could not be processed because their corresponding SWIR cube/header files were unavailable.
+
+### 2. Leaf-Level Dataset Preparation
+
+Pixel-level spectral measurements were aggregated into mean spectral representations for each leaf.
+
+- 256 leaf-level samples were prepared.
+- Each leaf contains 256 spectral features.
+- Treatment labels were associated using pot metadata.
+- The resulting dataset contains 128 infected and 128 non-infected leaves.
+
+### 3. Random Forest Classification
+
+A Random Forest classifier was trained using 256 spectral features.
+
+| Evaluation Metric | Holdout Result |
+|---|---:|
+| Accuracy | 68.00% |
+| Balanced Accuracy | 64.89% |
+
+The holdout split was performed by pot to prevent leaves from the same pot appearing in both training and testing sets.
+
+### 4. SHAP Explainability
+
+SHAP (SHapley Additive exPlanations) was used to investigate the influence of spectral wavelengths on model predictions.
+
+Two important wavelengths identified in the analysis were:
+
+- 1972.32 nm
+- 2440.38 nm
+
+Visual results:
+
+**SHAP Summary Plot**
+
+![SHAP Summary](docs/images/shap_summary.png)
+
+**SHAP Feature Importance**
+
+![SHAP Importance](docs/images/shap_importance.png)
+
+SHAP explains how features influence the trained model's predictions. These results do not establish causal relationships or confirmed biological biomarkers.
+
+### 5. Pot-Wise Grouped Cross-Validation
+
+Five-fold Stratified Group Cross-Validation was performed using Pot_ID as the grouping variable.
+
+| Metric | Mean Score |
+|---|---:|
+| Accuracy | 50.72% |
+| Balanced Accuracy | 50.62% |
+| F1-score | 49.72% |
+
+No pot overlap was observed between training and validation sets in any fold.
+
+The results indicate limited generalization to unseen pots, despite the higher initial holdout performance.
+
+### 6. Wavelength Reliability Analysis
+
+Previously identified sensor-quality concerns were used to flag 10 spectral bands.
+
+A comparison was performed between the full 256-band dataset and a filtered 246-band dataset.
+
+| Metric | All 256 Bands | Filtered 246 Bands |
+|---|---:|---:|
+| Mean Accuracy | 50.72% | 51.91% |
+| Balanced Accuracy | 50.62% | 51.91% |
+| Mean F1-score | 49.72% | 49.93% |
+
+The filtered dataset showed a modest improvement. This does not prove that the remaining wavelengths are free from measurement errors or that they are biologically reliable.
+
+### 7. Scientific Limitations
+
+- The available hyperspectral measurements are leaf-level SWIR data.
+- Leaves from the same pot are not independent biological samples.
+- Grouped cross-validation indicates limited generalization.
+- The identified wavelengths require further independent validation.
+- The analysis does not establish disease-specific biomarkers or field-level forecasting capability.
+
+### 8. Implementation Files
+
+| File | Purpose |
+|---|---|
+| `src/prepare_leaf_level_dataset.py` | Leaf-level spectral aggregation |
+| `src/train_test_split.py` | Pot-wise train/test split |
+| `src/train_random_forest.py` | Random Forest classification |
+| `src/shap_explainability.py` | SHAP interpretation |
+| `src/grouped_cross_validation.py` | Five-fold grouped validation |
+| `src/wavelength_reliability.py` | Wavelength quality flags |
+| `src/grouped_cv_reliability_comparison.py` | Full vs filtered wavelength comparison |
+
+Detailed reports:
+
+- `docs/WAVELENGTH_RELIABILITY_ANALYSIS.md`
+- `docs/ML_FEASIBILITY_AND_DATA_LIMITATIONS.md`
+- `docs/DAILY_PROGRESS.md`
+
+Generated datasets and trained model files are excluded from GitHub and must be recreated locally.
 ## 🛠️ Technologies Used
 
 | Technology | Purpose |
@@ -897,9 +1015,6 @@ python analyze_leaf_band_quality.py
 - [ ] Compare explanations across disease classes
 
 </details>
-
----
-
 ## 🌟 Expected Outcome
 
 The expected outcome is an explainable spectral intelligence system that aims to:
