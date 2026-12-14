@@ -833,3 +833,27 @@ Generated CSV outputs are excluded from Git to avoid committing derived datasets
 - Successfully validated the new output against the previous QC dataset.
 - Supervised disease classification remains pending sufficient independent labelled spectral samples.
 
+## December 14, 2026 – Automated Multi-Leaf SWIR Spectral Extraction
+
+### Work Completed
+- Developed `src/multi_leaf_extraction.py` to automate SWIR spectral extraction across the available dataset folders.
+- Processed 259 leaf coordinate files.
+- Successfully extracted spectral data for 256 leaves across 95 folders.
+- Extracted a total of 912,825 pixel spectra.
+- Retained all 256 spectral bands for each extracted pixel.
+- Saved individual leaf-level spectral CSV files in `data/processed/multi_leaf_spectra/`.
+- Generated `multi_leaf_extraction_summary.csv` to record extraction status and errors.
+
+### Validation
+- Verified that all 256 output CSV files were generated.
+- Confirmed that all 256 files have a consistent structure of 262 columns.
+- Tested a sample output containing 3,846 pixels and 256 spectral bands.
+- The tested sample had zero missing values and zero duplicate coordinates.
+
+### Data Availability
+- Three leaves (`18_D_leaf1`, `18_D_leaf2`, and `18_D_leaf3`) could not be extracted because the corresponding SWIR cube and header files were unavailable.
+- Original raw dataset files were not modified.
+
+### Outcome
+Automated multi-leaf SWIR spectral extraction and structural validation were completed successfully for all available leaf data.
+
