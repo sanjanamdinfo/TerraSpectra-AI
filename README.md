@@ -1039,7 +1039,29 @@ The expected outcome is an explainable spectral intelligence system that:
 - Supports understanding of spectral patterns associated with wheat disease.
 
 ---
+## 👩‍💻 Developer
 
+<div align="center">
+
+### Sanjana M D
+
+**MCA Student | Aspiring Data Science Professional**
+
+Passionate about Data Science, Machine Learning, Explainable AI and Web Development.
+
+<br>
+
+<a href="https://github.com/sanjanamdinfo">
+  <img src="https://img.shields.io/badge/GitHub-Visit%20Profile-181717?style=for-the-badge&logo=github" alt="GitHub Profile">
+</a>
+&nbsp;
+<a href="https://www.linkedin.com/in/sanjana-m-d-1bb256352/">
+  <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin" alt="LinkedIn Profile">
+</a>
+
+</div>
+
+---
 ## 👩‍💻 Project Information
 
 **Project:** TerraSpectra-AI  
