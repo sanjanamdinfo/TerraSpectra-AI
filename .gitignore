@@ -29,3 +29,11 @@ data/processed/top20_wavelength_comparison.png
 data/processed/SWIR_leaf_spectral_data_qc_reproduced.csv
 data/processed/SWIR_correction_log.csv
 data/processed/SWIR_preprocessing_quality_summary.csv
+# Generated multi-leaf spectral datasets
+data/processed/SWIR_labelled_spectral_dataset.csv
+data/processed/SWIR_01_D_leaf2_spectral_data.csv
+data/processed/multi_leaf_extraction_summary.csv
+data/processed/multi_leaf_spectra/
+
+# Temporary investigation scripts
+temp_*.py
