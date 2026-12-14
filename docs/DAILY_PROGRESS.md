@@ -833,27 +833,85 @@ Generated CSV outputs are excluded from Git to avoid committing derived datasets
 - Successfully validated the new output against the previous QC dataset.
 - Supervised disease classification remains pending sufficient independent labelled spectral samples.
 
-## December 14, 2026 – Automated Multi-Leaf SWIR Spectral Extraction
+## December 14, 2026 – Explainable Machine Learning and Wavelength Reliability
 
-### Work Completed
-- Developed `src/multi_leaf_extraction.py` to automate SWIR spectral extraction across the available dataset folders.
-- Processed 259 leaf coordinate files.
-- Successfully extracted spectral data for 256 leaves across 95 folders.
-- Extracted a total of 912,825 pixel spectra.
-- Retained all 256 spectral bands for each extracted pixel.
-- Saved individual leaf-level spectral CSV files in `data/processed/multi_leaf_spectra/`.
-- Generated `multi_leaf_extraction_summary.csv` to record extraction status and errors.
+### 1. Leaf-Level Dataset Preparation
 
-### Validation
-- Verified that all 256 output CSV files were generated.
-- Confirmed that all 256 files have a consistent structure of 262 columns.
-- Tested a sample output containing 3,846 pixels and 256 spectral bands.
-- The tested sample had zero missing values and zero duplicate coordinates.
+- Created `src/prepare_leaf_level_dataset.py` to aggregate pixel-level spectral measurements into leaf-level mean spectra.
+- Processed 912,825 pixel observations.
+- Generated a dataset containing 256 leaves and 256 spectral bands.
+- Confirmed 48 unique pots, with 128 infected and 128 non-infected leaves.
+- Verified that the generated leaf-level dataset contains no missing values.
 
-### Data Availability
-- Three leaves (`18_D_leaf1`, `18_D_leaf2`, and `18_D_leaf3`) could not be extracted because the corresponding SWIR cube and header files were unavailable.
-- Original raw dataset files were not modified.
+### 2. Pot-Wise Model Evaluation
+
+- Implemented `src/train_test_split.py` using group-based splitting.
+- Ensured that leaves from the same pot were not shared between training and testing datasets.
+- Trained a Random Forest baseline using 256 spectral bands.
+- Achieved 68% accuracy and approximately 64.89% balanced accuracy on the initial holdout test set.
+
+### 3. SHAP Explainability
+
+- Created `src/shap_explainability.py`.
+- Applied SHAP TreeExplainer to interpret Random Forest predictions.
+- Generated wavelength importance results.
+- Saved SHAP summary and importance visualizations in `docs/images/`.
+- Identified influential wavelengths, including 1972.32 nm and 2440.38 nm.
+
+### 4. Grouped Cross-Validation
+
+- Created `src/grouped_cross_validation.py`.
+- Implemented five-fold Stratified Group Cross-Validation using `Pot_ID`.
+- Verified zero pot overlap between training and validation sets in every fold.
+
+**Mean results:**
+
+| Metric | Mean |
+|---|---:|
+| Accuracy | 50.72% |
+| Balanced Accuracy | 50.62% |
+| F1-score | 49.72% |
+
+The grouped cross-validation results indicate limited generalization to unseen pots.
+
+### 5. Wavelength Reliability Assessment
+
+- Created `src/wavelength_reliability.py`.
+- Combined Random Forest feature importance and SHAP wavelength importance.
+- Compared influential wavelengths against previously identified SWIR quality concerns.
+- Identified 10 quality-flagged wavelengths among the 256 spectral bands.
+- Generated `wavelength_reliability_report.csv`.
+
+### 6. Quality-Filtered Model Experiment
+
+- Created `src/grouped_cv_reliability_comparison.py`.
+- Compared a Random Forest model using all 256 wavelengths against a model using 246 wavelengths after excluding the 10 flagged bands.
+- Applied the same five-fold pot-wise cross-validation strategy to both models.
+
+| Metric | All 256 Bands | Filtered 246 Bands |
+|---|---:|---:|
+| Mean Accuracy | 50.72% | 51.91% |
+| Mean Balanced Accuracy | 50.62% | 51.91% |
+| Mean F1-score | 49.72% | 49.93% |
+
+### 7. Interpretation and Limitations
+
+- Quality filtering produced a modest improvement in classification metrics.
+- The improvement does not establish strong model generalization.
+- SHAP importance indicates prediction influence, not causal disease biomarkers.
+- Quality flags indicate previously observed measurement concerns and do not prove that every measurement in a flagged band is invalid.
+- Further validation using independent plant samples is necessary.
+
+### 8. Generated Outputs
+
+- `data/processed/leaf_level_dataset.csv`
+- `data/processed/wavelength_reliability_report.csv`
+- `data/processed/wavelength_reliability_cv_results.csv`
+
+Generated datasets and experimental CSV outputs remain excluded from Git version control.
 
 ### Outcome
-Automated multi-leaf SWIR spectral extraction and structural validation were completed successfully for all available leaf data.
 
+Completed a baseline explainable machine-learning workflow, pot-wise cross-validation, wavelength reliability assessment, and a quality-filtering sensitivity experiment.
+
+The results provide an initial evaluation of hyperspectral disease classification while documenting the limitations in generalization and spectral data quality.
