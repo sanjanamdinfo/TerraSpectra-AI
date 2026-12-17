@@ -1017,28 +1017,19 @@ python analyze_leaf_band_quality.py
 </details>
 ## 🌟 Expected Outcome
 
-The expected outcome is an explainable spectral intelligence system that aims to:
+TerraSpectra-AI aims to provide an explainable hyperspectral analysis prototype that:
 
-- Analyse hyperspectral wheat-leaf measurements.
-- Investigate spectral differences between infected and non-infected samples.
-- Identify and validate informative wavelengths associated with wheat disease.
-- Develop machine learning models for disease classification.
-- Provide interpretable predictions using Explainable AI.
-- Support research into hyperspectral approaches for early wheat disease detection.
+- Analyses SWIR hyperspectral measurements of wheat leaves.
+- Classifies leaf samples as infected or non-infected using machine learning.
+- Identifies influential spectral wavelengths using SHAP explainability.
+- Assesses wavelength reliability through spectral quality checks.
+- Evaluates model performance using pot-wise validation to reduce data leakage.
+- Supports research into spectral patterns associated with wheat disease.
 
-**Current limitation:** Disease classification and supervised model explainability remain future development tasks. The current PCA results are exploratory and are not confirmed disease biomarkers.
+**Current findings and limitations:**
 
-## 🌟 Expected Outcome
+The Random Forest model achieved 68% accuracy on the pot-wise holdout test set. However, five-fold grouped cross-validation achieved approximately 50.72% mean accuracy, indicating limited generalization to unseen pots. SHAP results represent model prediction importance, not proven biological biomarkers or causal relationships. The current work uses leaf-level SWIR measurements and does not establish future disease forecasting.
 
-The expected outcome is an explainable spectral intelligence system that:
-
-- Analyses hyperspectral wheat-leaf measurements.
-- Distinguishes infected and non-infected samples.
-- Identifies informative wavelengths.
-- Provides interpretable machine learning predictions.
-- Supports understanding of spectral patterns associated with wheat disease.
-
----
 ## 👩‍💻 Developer
 
 <div align="center">
