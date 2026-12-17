@@ -37,3 +37,14 @@ data/processed/multi_leaf_spectra/
 
 # Temporary investigation scripts
 temp_*.py
+# Generated leaf-level datasets and model artifacts
+data/processed/leaf_level_dataset.csv
+data/processed/train_leaf_dataset.csv
+data/processed/test_leaf_dataset.csv
+models/
+
+# Temporary backup
+README_backup_before_expected_outcome_fix.md
+
+# Extracted individual leaf spectra
+data/processed/SWIR_*_spectral_data.csv
